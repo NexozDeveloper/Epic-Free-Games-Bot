@@ -1,12 +1,3 @@
-// ==========================================================
-// setchannel.js — Epic Free Games Bot
-// Copyright (c) 2026 Nexoz
-// All Rights Reserved.
-//
-// Unauthorized copying, modification, distribution,
-// or commercial use of this software is prohibited.
-// ==========================================================
-
 const {
   SlashCommandBuilder,
   PermissionFlagsBits,
@@ -28,9 +19,6 @@ module.exports = {
     )
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild),
 
-  /**
-   * @param {import('discord.js').ChatInputCommandInteraction} interaction
-   */
   async execute(interaction) {
     await interaction.deferReply({ ephemeral: true });
 
