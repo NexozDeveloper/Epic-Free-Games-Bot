@@ -1,22 +1,8 @@
-// ==========================================================
-// epicGames.js — Epic Free Games Bot
-// Copyright (c) 2026 Nexoz
-// All Rights Reserved.
-//
-// Unauthorized copying, modification, distribution,
-// or commercial use of this software is prohibited.
-// ==========================================================
-
 const axios = require('axios');
 
 const EGS_API_URL =
   'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions';
 
-/**
- * @param {string} locale
- * @param {string} country
- * @returns {{ currentGames: Game[], nextGames: Game[] }}
- */
 async function fetchFreeGames(locale = 'en-US', country = 'US') {
   const response = await axios.get(EGS_API_URL, {
     params: { locale, country, allowCountries: country },
@@ -67,10 +53,6 @@ async function fetchFreeGames(locale = 'en-US', country = 'US') {
   return { currentGames, nextGames };
 }
 
-/**
- * @param {object} game
- * @returns {boolean}
- */
 function hasActiveLimitedOffer(game) {
   const promo = game.promotions;
   if (!promo) return false;
@@ -84,11 +66,6 @@ function hasActiveLimitedOffer(game) {
   return false;
 }
 
-/**
- * @param {object} game
- * @param {object} offer
- * @returns {Game}
- */
 function buildGameObject(game, offer) {
   const images = game.keyImages ?? [];
   const coverImage =
@@ -127,11 +104,6 @@ function buildGameObject(game, offer) {
   };
 }
 
-/**
- * @param {Array} images
- * @param {string} type
- * @returns {string|null}
- */
 function findImage(images, type) {
   const img = images.find((i) => i.type === type);
   return img?.url ?? null;
