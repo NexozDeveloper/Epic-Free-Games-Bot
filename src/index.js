@@ -1,12 +1,3 @@
-// ==========================================================
-// index.js — Epic Free Games Bot
-// Copyright (c) 2026 Nexoz
-// All Rights Reserved.
-//
-// Unauthorized copying, modification, distribution,
-// or commercial use of this software is prohibited.
-// ==========================================================
-
 require('dotenv').config();
 
 const {
