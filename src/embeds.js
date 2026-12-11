@@ -1,23 +1,9 @@
-// ==========================================================
-// embeds.js — Epic Free Games Bot
-// Copyright (c) 2026 Nexoz
-// All Rights Reserved.
-//
-// Unauthorized copying, modification, distribution,
-// or commercial use of this software is prohibited.
-// ==========================================================
-
 const { EmbedBuilder } = require('discord.js');
 
 const EPIC_PURPLE = 0x7b2fff;
 const EPIC_GOLD   = 0xf5a623;
 const EPIC_GREY   = 0x2f3136;
 
-/**
- *
- * @param {Game[]} currentGames
- * @returns {EmbedBuilder[]}
- */
 function buildCurrentGamesEmbeds(currentGames) {
   const embeds = [];
 
@@ -112,9 +98,6 @@ function buildNextGamesEmbed(nextGames) {
   return embed;
 }
 
-/**
- * @returns {EmbedBuilder}
- */
 function buildErrorEmbed() {
   return new EmbedBuilder()
     .setColor(0xe74c3c)
@@ -126,9 +109,6 @@ function buildErrorEmbed() {
     .setTimestamp();
 }
 
-/**
- * @returns {EmbedBuilder}
- */
 function buildNoGamesEmbed() {
   return new EmbedBuilder()
     .setColor(EPIC_GREY)
@@ -141,11 +121,6 @@ function buildNoGamesEmbed() {
     .setTimestamp();
 }
 
-/**
- * @param {string} str
- * @param {number} maxLength
- * @returns {string}
- */
 function truncate(str, maxLength) {
   if (!str) return '';
   return str.length > maxLength ? str.slice(0, maxLength - 1) + '…' : str;
