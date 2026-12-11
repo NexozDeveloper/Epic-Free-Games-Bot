@@ -1,12 +1,3 @@
-// ==========================================================
-// freegames.js — Epic Free Games Bot
-// Copyright (c) 2026 Nexoz
-// All Rights Reserved.
-//
-// Unauthorized copying, modification, distribution,
-// or commercial use of this software is prohibited.
-// ==========================================================
-
 const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
 const { fetchFreeGames }                     = require('../epicGames');
 const { postFreeGames }                      = require('../scheduler');
@@ -24,9 +15,6 @@ module.exports = {
         .setRequired(false)
     ),
 
-  /**
-   * @param {import('discord.js').ChatInputCommandInteraction} interaction
-   */
   async execute(interaction) {
     await interaction.deferReply({ ephemeral: false });
 
